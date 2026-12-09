@@ -26,9 +26,9 @@ function RtexIcon({ size = 23 }: { size?: number; strokeWidth?: number }) {
 export function HeroSection() {
   const points = [
     [RtexIcon, "RTEX", "Textile recyclé en France", null],
-    [Recycle, "Matière issue du recyclage", "À 95 %", null],
-    [Sparkles, "Sans pétrole ajouté", "Pour le corps du stylo", null],
-    [MapPin, "Circuit ultra-court", "100 % made in Europe", null],
+    [Recycle, "Matière du corps", "Environ 95 % de textile recyclé", null],
+    [Sparkles, "Sans plastique vierge", "Pour le corps du stylo", null],
+    [MapPin, "Fabrication européenne", "De Lyon à Turin", null],
     [PenLine, "Vos idées", "Personnalisables à l’infini", null],
     [Lightbulb, "L’objet média", "Qui répond à toutes vos exigences RSE !", null],
     [Smile, "Une expérience", "d’écriture XXL", null],
@@ -41,7 +41,7 @@ export function HeroSection() {
     <div className="hero-shade absolute inset-0 bg-[linear-gradient(90deg,rgba(247,246,243,.98)_0%,rgba(247,246,243,.94)_34%,rgba(247,246,243,.62)_48%,rgba(247,246,243,0)_66%)]"/>
     <Container className="hero-container relative z-10">
       <AnimatedReveal className="max-w-[680px]">
-        <h1 className="hero-title font-[var(--font-display)] text-[clamp(2.7rem,4.25vw,4.8rem)] leading-[1.01] tracking-[-.055em]">Le premier stylo au monde qui écrit une nouvelle histoire au <span className="text-[#17486a]">textile&nbsp;!</span></h1>
+        <h1 className="hero-title font-[var(--font-display)] text-[clamp(2.7rem,4.25vw,4.8rem)] leading-[1.01] tracking-[-.055em]">Le stylo publicitaire qui donne une seconde vie au <span className="text-[#17486a]">textile.</span></h1>
         <p className="hero-intro mt-5 max-w-xl text-[clamp(1rem,1.15vw,1.125rem)] leading-relaxed text-[#40464b]">Un textile industriel destiné à être éliminé devient le corps d’un stylo conçu pour communiquer autrement.</p>
       </AnimatedReveal>
       <AnimatedReveal delay={.14} className="hero-details mt-6 max-w-[700px]">
@@ -50,7 +50,7 @@ export function HeroSection() {
         </div>
         <div className="mt-5 flex flex-wrap gap-3">
           <Button href="#decouvrir">Découvrir Un1qpen</Button>
-          <Button href="/contact?type=sample" variant="ghost">Demander un échantillon</Button>
+          <Button href="/contact?type=sample" variant="ghost">Recevoir un échantillon</Button>
         </div>
       </AnimatedReveal>
       <a href="#decouvrir" aria-label="Faire défiler" className="hero-scroll absolute bottom-0 right-0 grid size-12 place-items-center rounded-full border border-black/20 bg-white/50 backdrop-blur"><ArrowDown size={18}/></a>
@@ -62,13 +62,13 @@ export function ManifestoSection() { return <section id="decouvrir" className="s
 
 const pillars = [
   [Recycle, "Textile recyclé", "Le corps utilise une matière issue de textiles industriels recyclés, fortement chargés en polyester."],
-  [Sparkles, "Sans pétrole ajouté pour le corps", "Une matière existante remplace le plastique vierge pour cette partie du produit."],
+  [Sparkles, "Sans plastique vierge pour le corps", "Une matière existante remplace le plastique vierge pour cette partie du produit."],
   [Factory, "Fabrication européenne", "La matière est transformée en France. Un1qpen est ensuite injecté, assemblé et personnalisé en Italie."],
   [Fingerprint, "Une histoire tangible", "Un support de communication concret, tactile et immédiatement compréhensible."],
 ];
 export function ValuePillars() { return <section className="section bg-white"><Container><SectionHeading eyebrow="La proposition" title="Plus qu’un stylo recyclé : une histoire à transmettre."/><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{pillars.map(([Icon,title,text],i)=><AnimatedReveal delay={i*.06} key={String(title)}><Card className="h-full"><Icon size={24}/><h3 className="mt-8 text-xl font-semibold">{String(title)}</h3><p className="mt-4 leading-relaxed text-[#555b60]">{String(text)}</p></Card></AnimatedReveal>)}</div></Container></section>; }
 
-export function KeyFigures() { return <section className="section bg-[#e7eef2] text-[#1d1d1f]"><Container><AnimatedReveal className="max-w-4xl"><h2 className="h2">Une innovation déjà en marche et adoptée.</h2><div className="mt-8 max-w-3xl space-y-6"><p className="copy">Depuis son lancement, UN1QPEN connaît un démarrage très prometteur.</p><p className="copy">Les premiers mois enregistrent d’excellents résultats et confirment le fort intérêt des entreprises pour un stylo innovant et élégant, fabriqué à partir de textile recyclé en France et injecté en Italie.</p></div></AnimatedReveal></Container></section>; }
+export function KeyFigures() { return <section className="section bg-[#e7eef2] text-[#1d1d1f]"><Container><AnimatedReveal className="max-w-4xl"><h2 className="h2">Une matière, une nouvelle histoire.</h2><div className="mt-8 max-w-3xl space-y-6"><p className="copy">UN1QPEN donne une nouvelle fonction à des textiles industriels en fin de vie.</p><p className="copy">La matière est transformée en France, puis le corps du stylo est injecté en Italie.</p></div></AnimatedReveal></Container></section>; }
 
 export function MaterialProcess() { return <section className="section"><Container><div className="mb-14"><h2 className="h2"><span className="whitespace-nowrap">Du textile à l’objet,</span><span className="block">en 5 étapes.</span></h2></div><ol className="grid gap-0 lg:grid-cols-5">{process.map(([n,t,d],i)=><AnimatedReveal delay={i*.08} key={n} className="relative border-l border-[#17486a] p-6 lg:border-l-0 lg:border-t"><span className="text-xs font-bold text-[#17486a]">{n}</span><h3 className="mt-7 text-xl font-semibold lg:min-h-14">{t}</h3><p className="mt-3 text-sm leading-relaxed text-[#555b60]">{d}</p></AnimatedReveal>)}</ol></Container></section>; }
 
@@ -203,7 +203,7 @@ export function BrandVisionSection() {
           <div className="space-y-7">
             <p className="copy text-white/78">Le projet Un1q’Objects a pour ambition de poursuivre l’innovation avec comme objectif majeur : moins polluer !</p>
             <div>
-              <p className="copy text-white/78">Des idées sans pétrole ajouté !</p>
+              <p className="copy text-white/78">Des idées qui donnent une seconde vie au textile.</p>
               <p className="copy text-white/78">Bientôt de nouveaux projets verront le jour…</p>
               <p className="copy text-white/78">Parce que plus de solutions, c’est moins de pollution : restez connectés !</p>
             </div>
